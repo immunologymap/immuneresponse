@@ -201,10 +201,10 @@
             <span class="text-[11px] font-bold uppercase tracking-wider text-slate-700">Component Inspector</span>
           </div>
           <button id="btn-toggle-inspector" type="button" class="text-[11px] font-medium text-slate-500 hover:text-slate-800 px-1.5 py-0.5 rounded hover:bg-slate-200/70 transition cursor-pointer">
-            Hide
+            Show
           </button>
         </div>
-        <div id="inspector-body" class="p-3 text-xs space-y-2 max-h-40 overflow-y-auto">
+        <div id="inspector-body" class="hidden p-3 text-xs space-y-2 max-h-40 overflow-y-auto">
           <p class="text-[11px] text-slate-500 leading-relaxed">
             Click <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-slate-200 text-slate-700 font-bold text-[10px]">&#9432;</span> on any card above to inspect its biological role and properties.
           </p>
@@ -1436,7 +1436,7 @@
       dragOffset: { x: 0, y: 0 },
       drawerTypeFilter: 'ALL',
       inspectedEntityName: null,
-      inspectorCollapsed: false,
+      inspectorCollapsed: true,
       hintStepIndex: 0
     };
 

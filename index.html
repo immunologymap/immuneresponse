@@ -42,15 +42,6 @@
     .circuit-node:hover {
       z-index: 30;
     }
-    .circuit-node.wire-source {
-      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.55), 0 10px 18px -4px rgba(15, 23, 42, 0.16);
-      border-color: #0284c7 !important;
-      z-index: 35;
-    }
-    .circuit-node.wire-candidate:hover {
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.5), 0 10px 18px -4px rgba(15, 23, 42, 0.15);
-      border-color: #059669 !important;
-    }
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -96,18 +87,8 @@
         </div>
       </div>
 
-      <!-- Difficulty Toggle, Scenario Dropdown & External Map Reference -->
+      <!-- Scenario Dropdown & External Map Reference -->
       <div class="flex flex-wrap items-center gap-2.5">
-        <!-- Difficulty Mode Toggle -->
-        <div class="flex items-center bg-slate-800 p-1 rounded-lg border border-slate-700" role="group" aria-label="Difficulty Mode">
-          <button id="btn-diff-guided" type="button" class="px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer bg-teal-600 text-white shadow-2xs">
-            Level 1: Guided (Auto-Wire)
-          </button>
-          <button id="btn-diff-architect" type="button" class="px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer text-slate-300 hover:text-white">
-            Level 2: Architect (Manual Wire)
-          </button>
-        </div>
-
         <!-- Scenario Selector -->
         <div class="flex items-center gap-2 bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-700">
           <label for="case-select" class="text-xs font-medium text-slate-400">Scenario:</label>
@@ -231,7 +212,7 @@
       </div>
     </aside>
 
-    <!-- CENTER WORKSPACE: THREE-ZONE INTERACTIVE CIRCUIT CANVAS (6 cols) -->
+    <!-- CENTER WORKSPACE: INTERACTIVE CIRCUIT CANVAS (6 cols) -->
     <section class="lg:col-span-6 bg-white rounded-xl border border-slate-200 shadow-2xs flex flex-col min-h-[580px] lg:h-[calc(100vh-215px)] relative overflow-hidden">
       <!-- Canvas Status Subheader -->
       <div class="px-3.5 py-2 border-b border-slate-200 bg-slate-50/80 flex flex-wrap items-center justify-between gap-2 text-xs z-20 shrink-0">
@@ -239,46 +220,18 @@
           <span class="font-bold text-slate-700">Circuit Canvas</span>
           <span class="text-slate-300">|</span>
           <span id="wiring-instruction" class="text-[11px] text-slate-600">
-            Guided Auto-Wire Active: place entities and observe valid links connect automatically.
+            Place entities onto the canvas; valid biological connections appear automatically.
           </span>
         </div>
         <div class="flex items-center gap-2">
-          <button id="btn-cancel-wire" type="button" class="hidden px-2.5 py-1 rounded-md text-[11px] font-semibold bg-rose-100 text-rose-700 border border-rose-200 hover:bg-rose-200 transition cursor-pointer">
-            Cancel Wiring (Esc)
-          </button>
           <span id="node-edge-counts" class="font-mono-code text-[11px] text-slate-500 bg-white px-2 py-0.5 rounded border border-slate-200">
             0 nodes &bull; 0 edges
           </span>
         </div>
       </div>
 
-      <!-- Interactive Canvas Container -->
+      <!-- Interactive Blank Canvas Container -->
       <div id="circuit-canvas" class="relative flex-1 w-full h-full canvas-grid overflow-hidden">
-        <!-- Three Sequential Functional Zones -->
-        <div class="absolute inset-0 grid grid-cols-3 pointer-events-none z-0">
-          <div class="border-r border-dashed border-slate-300/80 p-2.5 flex flex-col justify-between bg-rose-50/15">
-            <div class="text-center">
-              <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-slate-600 bg-white/95 px-2.5 py-0.5 rounded-full border border-slate-200 shadow-2xs">
-                Zone 1: Sensing &amp; Recognition
-              </span>
-            </div>
-          </div>
-          <div class="border-r border-dashed border-slate-300/80 p-2.5 flex flex-col justify-between bg-sky-50/15">
-            <div class="text-center">
-              <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-slate-600 bg-white/95 px-2.5 py-0.5 rounded-full border border-slate-200 shadow-2xs">
-                Zone 2: Bridging &amp; Polarization
-              </span>
-            </div>
-          </div>
-          <div class="p-2.5 flex flex-col justify-between bg-amber-50/15">
-            <div class="text-center">
-              <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-slate-600 bg-white/95 px-2.5 py-0.5 rounded-full border border-slate-200 shadow-2xs">
-                Zone 3: Effector Response &amp; Clearance
-              </span>
-            </div>
-          </div>
-        </div>
-
         <!-- Empty State Overlay -->
         <div id="canvas-empty-state" class="absolute inset-0 flex items-center justify-center pointer-events-none z-10 p-6">
           <div class="bg-white/95 backdrop-blur-xs border border-slate-200 rounded-xl p-5 max-w-sm text-center shadow-sm">
@@ -287,7 +240,7 @@
             </div>
             <h4 class="text-sm font-bold text-slate-800 mb-1">Assemble the Immune Circuit</h4>
             <p class="text-xs text-slate-500 leading-relaxed">
-              The pathogen is already placed in Zone 1. Click <strong>+ Place</strong> or drag entities from the Component Drawer onto Zones 1–3, then verify your pathway using the <span class="font-semibold text-slate-700">Immunology Map</span>.
+              The pathogen is already placed on the canvas. Click <strong>+ Place</strong> or drag entities from the Component Drawer onto the canvas, then click <strong>Validate Circuit</strong> or check the <span class="font-semibold text-slate-700">Immunology Map</span>.
             </p>
           </div>
         </div>
@@ -307,11 +260,7 @@
             <marker id="arrow-invalid" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
               <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#ef4444" />
             </marker>
-            <marker id="arrow-preview" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0284c7" />
-            </marker>
           </defs>
-          <path id="temp-wire-path" d="" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="5,4" marker-end="url(#arrow-preview)" class="hidden pointer-events-none" />
           <g id="edges-layer"></g>
         </svg>
 
@@ -319,45 +268,20 @@
         <div id="nodes-layer" class="absolute inset-0 z-20 pointer-events-none">
           <!-- Placed nodes injected here -->
         </div>
-
-        <!-- Floating Relation Verb Selector Popover (Level 2: Architect) -->
-        <div id="verb-popover" class="hidden absolute z-50 bg-white rounded-xl shadow-xl border border-slate-300 p-3 w-72">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-2">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Select Relation Verb</span>
-            <button id="btn-close-popover" type="button" class="text-slate-400 hover:text-slate-700 text-sm font-bold leading-none cursor-pointer">&times;</button>
-          </div>
-          <div class="text-xs font-medium text-slate-700 mb-2 bg-slate-50 px-2 py-1.5 rounded-lg border border-slate-200 truncate">
-            <span id="popover-source" class="font-bold text-slate-900">Source</span>
-            <span class="text-slate-400 mx-1">&rarr;</span>
-            <span id="popover-target" class="font-bold text-slate-900">Target</span>
-          </div>
-          <div id="verb-options" class="grid grid-cols-1 gap-1.5">
-            <!-- 4 distinct relation verbs injected here -->
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- RIGHT SIDEBAR: LIVE PROGRESS & SOCRATIC FEEDBACK (3 cols) -->
+    <!-- RIGHT SIDEBAR: GUIDANCE & VALIDATION DIAGNOSTICS (3 cols) -->
     <aside class="lg:col-span-3 bg-white rounded-xl border border-slate-200 shadow-2xs flex flex-col min-h-[580px] lg:h-[calc(100vh-215px)] overflow-hidden">
-      <!-- Live Progress Header -->
-      <div class="p-3.5 border-b border-slate-200 bg-slate-50/70 shrink-0">
-        <div class="flex items-center justify-between mb-1.5">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">Live Circuit Progress</h3>
-          <span id="progress-fraction" class="font-mono-code text-xs font-bold text-teal-700">0 / 10 nodes</span>
-        </div>
-        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-          <div id="progress-bar" class="h-full bg-gradient-to-r from-teal-500 to-emerald-500 transition-all duration-300 rounded-full" style="width: 0%"></div>
-        </div>
-        <div id="live-status-pills" class="flex flex-wrap gap-1.5 mt-2">
-          <!-- Live counts of nodes, edges, and distractors -->
-        </div>
-      </div>
-
       <!-- Socratic Feedback Feed -->
       <div id="feedback-panel" class="p-3.5 overflow-y-auto space-y-3 flex-1 min-h-0 text-xs">
         <div id="how-to-box" class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-slate-600 space-y-2">
-          <!-- Mode-specific instructions injected dynamically -->
+          <p class="font-bold text-slate-800">How to Build the Circuit</p>
+          <ol class="list-decimal list-inside space-y-1.5 text-[11px] leading-relaxed">
+            <li><strong>Inspect &amp; Select:</strong> Click <strong>&#9432;</strong> on any drawer entity to read its biological role.</li>
+            <li><strong>Place on Canvas:</strong> The pathogen is already placed on the canvas. Click <strong>+ Place</strong> or drag entities anywhere onto the canvas.</li>
+            <li><strong>Observe &amp; Validate:</strong> Valid connections appear automatically between placed entities. Click <strong>Validate Circuit</strong> to review your pathway.</li>
+          </ol>
         </div>
 
         <!-- Hint Box -->
@@ -396,26 +320,6 @@
      * =========================================================================
      */
 
-    // 1. FOUR DISTINCT FUNCTIONAL RELATION VERBS
-    const RELATION_VERBS = [
-      {
-        verb: 'detects / binds',
-        hint: 'Sensor/Receptor recognizes pathogen/PAMP or ligand'
-      },
-      {
-        verb: 'produces / expresses',
-        hint: 'Cell synthesizes cytokine/protein or expresses receptor/TF/gene'
-      },
-      {
-        verb: 'activates / drives',
-        hint: 'Signal/cytokine/TF induces differentiation or activates target'
-      },
-      {
-        verb: 'performs / requires',
-        hint: 'Cell executes effector function or function requires gene/protein'
-      }
-    ];
-
     // Grouped filter categories for effortless browsing in the Component Drawer
     const DRAWER_FILTER_GROUPS = [
       { id: 'ALL', label: 'All', types: null },
@@ -426,7 +330,7 @@
       { id: 'EFFECTORS', label: 'Effectors', types: ['Antibody', 'Effector Function'] }
     ];
 
-    // 2. ENTITY CATALOG (Descriptions & Metadata for the Component Inspector)
+    // ENTITY CATALOG (Descriptions & Metadata for the Component Inspector)
     const ENTITY_CATALOG = {
       'Mycobacterium tuberculosis': {
         subtitle: 'Intracellular bacteria • Survives in macrophages',
@@ -1000,7 +904,7 @@
       }
     };
 
-    // 3. VISUAL GRAMMAR BY ENTITY CATEGORY
+    // VISUAL GRAMMAR BY ENTITY CATEGORY
     const ENTITY_STYLES = {
       'Microorganism': {
         badge: 'bg-rose-100 text-rose-800 border-rose-200',
@@ -1067,7 +971,7 @@
       }
     };
 
-    // 4. CURRICULUM CASES (9 Complete Immunology Scenarios — Neutral Prompts)
+    // CURRICULUM CASES (9 Complete Immunology Scenarios)
     const CASES = [
       {
         id: 'case-1-mtb',
@@ -1077,34 +981,27 @@
         prompt: 'Mycobacterium tuberculosis is already present and replicating in the host. Assemble the protective immune response, starting from PRR/PAMP detection through activation of the innate and adaptive immune systems.',
         entities: [
           { name: 'Mycobacterium tuberculosis', type: 'Microorganism', role: 'required', preplaced: true },
-          // PRRs (1 required + 2 distractors)
           { name: 'Mincle', type: 'PRR', role: 'required' },
           { name: 'Dectin-1', type: 'PRR', role: 'distractor', reason: 'Dectin-1 senses fungal beta-glucans rather than mycobacterial cord factor.' },
           { name: 'RIG-I', type: 'PRR', role: 'distractor', reason: 'RIG-I detects cytosolic 5\'-triphosphate viral RNA rather than intracellular mycobacteria.' },
-          // Cells (3 required + 3 distractors)
           { name: 'Macrophage', type: 'Cell', role: 'required' },
           { name: 'Naïve CD4 T Cell', type: 'Cell', role: 'required' },
           { name: 'Th1', type: 'Cell', role: 'required' },
           { name: 'Th2', type: 'Cell', role: 'distractor', reason: 'Th2 cells drive Type 2 anti-helminth/allergic responses and antagonize classical M1 macrophage activation.' },
           { name: 'Th17', type: 'Cell', role: 'distractor', reason: 'Th17 cells recruit neutrophils against mucosal fungi and extracellular bacteria rather than intramacrophage M. tuberculosis.' },
           { name: 'Eosinophil', type: 'Cell', role: 'distractor', reason: 'Eosinophils target extracellular helminths rather than intramacrophage bacteria.' },
-          // Cytokines (2 required + 2 distractors)
           { name: 'IL-12', type: 'Cytokine', role: 'required' },
           { name: 'IFN-gamma', type: 'Cytokine', role: 'required' },
           { name: 'IL-4', type: 'Cytokine', role: 'distractor', reason: 'IL-4 polarizes Type 2 (GATA3/Th2) immunity and suppresses classical M1 macrophage activation.' },
           { name: 'IL-17', type: 'Cytokine', role: 'distractor', reason: 'IL-17 drives Type 3 neutrophil recruitment rather than Type 1 macrophage activation.' },
-          // Transcription Factors (1 required + 2 distractors)
           { name: 'T-bet', type: 'Transcription Factor', role: 'required' },
           { name: 'GATA3', type: 'Transcription Factor', role: 'distractor', reason: 'GATA3 is the master transcription factor for Type 2 immunity, not intracellular bacteria.' },
           { name: 'ROR-gamma-t', type: 'Transcription Factor', role: 'distractor', reason: 'ROR-gamma-t governs Type 3 (Th17) differentiation rather than Th1 immunity.' },
-          // Genes & Proteins (1 required + 2 distractors)
           { name: 'CYBB', type: 'Gene', role: 'required' },
           { name: 'ELANE', type: 'Gene', role: 'distractor', reason: 'ELANE encodes neutrophil elastase required for NET release, not macrophage NADPH oxidase.' },
           { name: 'Perforin', type: 'Protein', role: 'distractor', reason: 'Perforin mediates cytotoxic granule lysis by CD8+ T cells and NK cells rather than phagosomal ROS.' },
-          // Antibodies (distractors for breadth)
           { name: 'IgE', type: 'Antibody', role: 'distractor', reason: 'IgE mediates mast cell degranulation in Type 2 responses, whereas M. tuberculosis is hidden inside phagosomes.' },
           { name: 'IgA', type: 'Antibody', role: 'distractor', reason: 'Secretory IgA neutralizes mucosal luminal microbes rather than clearing intramacrophage bacteria.' },
-          // Effector Functions (1 required + 2 distractors)
           { name: 'ROS Production', type: 'Effector Function', role: 'required' },
           { name: 'Degranulation', type: 'Effector Function', role: 'distractor', reason: 'Degranulation is an anti-helminth/allergic effector mechanism of eosinophils and mast cells.' },
           { name: 'NET Release', type: 'Effector Function', role: 'distractor', reason: 'NET Release is an extracellular neutrophil chromatin trap mechanism rather than macrophage phagosomal killing.' }
@@ -1142,35 +1039,28 @@
         prompt: 'Candida albicans is already present and replicating in the host. Assemble the protective immune response, starting from PRR/PAMP detection through activation of the innate and adaptive immune systems.',
         entities: [
           { name: 'Candida albicans', type: 'Microorganism', role: 'required', preplaced: true },
-          // PRRs (1 required + 2 distractors)
           { name: 'Dectin-1', type: 'PRR', role: 'required' },
           { name: 'TLR4', type: 'PRR', role: 'distractor', reason: 'TLR4 recognizes Gram-negative bacterial LPS rather than fungal beta-glucan.' },
           { name: 'TLR3', type: 'PRR', role: 'distractor', reason: 'TLR3 is an endosomal sensor for viral double-stranded RNA.' },
-          // Cells (3 required + 3 distractors)
           { name: 'Dendritic Cell', type: 'Cell', role: 'required' },
           { name: 'Th17', type: 'Cell', role: 'required' },
           { name: 'Neutrophil', type: 'Cell', role: 'required' },
           { name: 'NK Cell', type: 'Cell', role: 'distractor', reason: 'NK cells mediate Type 1 / antiviral responses rather than IL-17-driven mucosal neutrophil recruitment.' },
           { name: 'Th1', type: 'Cell', role: 'distractor', reason: 'Th1 cells orchestrate Type 1 intramacrophage defense rather than Type 3 antifungal neutrophil recruitment.' },
           { name: 'Eosinophil', type: 'Cell', role: 'distractor', reason: 'Eosinophils are recruited by IL-5 against helminths rather than fungal hyphae.' },
-          // Cytokines (3 required + 2 distractors)
           { name: 'IL-6', type: 'Cytokine', role: 'required' },
           { name: 'TGF-beta', type: 'Cytokine', role: 'required' },
           { name: 'IL-17', type: 'Cytokine', role: 'required' },
           { name: 'IL-12', type: 'Cytokine', role: 'distractor', reason: 'IL-12 polarizes Type 1 (T-bet/NK/Th1) responses against intracellular microbes, whereas Candida requires IL-6 + TGF-beta for Th17.' },
           { name: 'IL-4', type: 'Cytokine', role: 'distractor', reason: 'IL-4 drives Type 2 (GATA3/Th2) immunity and antagonizes Th17 polarization.' },
-          // Transcription Factors (1 required + 2 distractors)
           { name: 'ROR-gamma-t', type: 'Transcription Factor', role: 'required' },
           { name: 'T-bet', type: 'Transcription Factor', role: 'distractor', reason: 'T-bet governs Type 1 immunity; mucosal antifungal defense relies on ROR-gamma-t.' },
           { name: 'FOXP3', type: 'Transcription Factor', role: 'distractor', reason: 'FOXP3 drives regulatory T cell (Treg) tolerance when TGF-beta acts without IL-6.' },
-          // Genes & Proteins (1 required + 2 distractors)
           { name: 'ELANE', type: 'Gene', role: 'required' },
           { name: 'CYBB', type: 'Gene', role: 'distractor', reason: 'While neutrophils also use NADPH oxidase, ELANE is the specific gene required for chromatin decondensation in NET Release.' },
           { name: 'Perforin', type: 'Protein', role: 'distractor', reason: 'Perforin is a cytolytic pore-forming protein of CD8+ T cells and NK cells.' },
-          // Antibodies (distractors)
           { name: 'IgE', type: 'Antibody', role: 'distractor', reason: 'IgE mediates mast cell degranulation in Type 2 responses rather than Th17 mucosal antifungal defense.' },
           { name: 'IgG', type: 'Antibody', role: 'distractor', reason: 'IgG mediates systemic opsonization rather than the primary mucosal Th17/NET circuit.' },
-          // Effector Functions (1 required + 2 distractors)
           { name: 'NET Release', type: 'Effector Function', role: 'required' },
           { name: 'Cytotoxic Killing', type: 'Effector Function', role: 'distractor', reason: 'Cytotoxic Killing targets virus-infected host cells via MHC I and perforin.' },
           { name: 'Degranulation', type: 'Effector Function', role: 'distractor', reason: 'Degranulation is characteristic of mast cells and eosinophils in Type 2 responses.' }
@@ -1206,32 +1096,25 @@
         prompt: 'Schistosoma is already present and replicating in the host. Assemble the protective immune response, starting from PRR/PAMP or alarmin detection through activation of the innate and adaptive immune systems.',
         entities: [
           { name: 'Schistosoma', type: 'Microorganism', role: 'required', preplaced: true },
-          // PRRs (distractors showing helminths are sensed via tissue alarmins rather than classic microbial PRRs)
           { name: 'Mincle', type: 'PRR', role: 'distractor', reason: 'Mincle recognizes mycobacterial cord factor rather than multicellular helminths.' },
           { name: 'TLR4', type: 'PRR', role: 'distractor', reason: 'TLR4 recognizes Gram-negative bacterial LPS; helminths trigger epithelial alarmins like IL-33.' },
-          // Cells (3 required + 3 distractors)
           { name: 'ILC2', type: 'Cell', role: 'required' },
           { name: 'Th2', type: 'Cell', role: 'required' },
           { name: 'Eosinophil', type: 'Cell', role: 'required' },
           { name: 'Neutrophil', type: 'Cell', role: 'distractor', reason: 'Neutrophils are primary effectors in Type 3 antibacterial/antifungal circuits rather than Type 2 helminth immunity.' },
           { name: 'Macrophage', type: 'Cell', role: 'distractor', reason: 'Classical IFN-gamma-activated macrophages drive Type 1 intracellular killing rather than Type 2 eosinophil degranulation.' },
           { name: 'CD8 T Cell', type: 'Cell', role: 'distractor', reason: 'CD8+ CTLs recognize intracellular MHC I peptides rather than extracellular multicellular helminths.' },
-          // Cytokines (2 required + 2 distractors)
           { name: 'IL-33', type: 'Cytokine', role: 'required' },
           { name: 'IL-5', type: 'Cytokine', role: 'required' },
           { name: 'IFN-gamma', type: 'Cytokine', role: 'distractor', reason: 'IFN-gamma antagonizes Type 2 responses and drives Type 1 macrophage activation.' },
           { name: 'IL-12', type: 'Cytokine', role: 'distractor', reason: 'IL-12 drives Type 1 (Th1/NK) immunity rather than anti-helminth Type 2 responses.' },
-          // Transcription Factors (1 required + 2 distractors)
           { name: 'GATA3', type: 'Transcription Factor', role: 'required' },
           { name: 'ROR-gamma-t', type: 'Transcription Factor', role: 'distractor', reason: 'ROR-gamma-t governs Th17 immunity; helminth defense requires GATA3.' },
           { name: 'T-bet', type: 'Transcription Factor', role: 'distractor', reason: 'T-bet governs Type 1 immunity rather than ILC2/Th2 polarization.' },
-          // Genes & Proteins (distractors)
           { name: 'Perforin', type: 'Protein', role: 'distractor', reason: 'Perforin forms pores during CD8+ T cell / NK cytotoxic killing of virus-infected cells.' },
           { name: 'CYBB', type: 'Gene', role: 'distractor', reason: 'CYBB encodes phagocyte NADPH oxidase for intracellular bacterial ROS killing.' },
-          // Antibodies (distractors)
           { name: 'IgA', type: 'Antibody', role: 'distractor', reason: 'IgA neutralizes mucosal microbes; in Type 2 immunity, IL-4 drives IgE class switching.' },
           { name: 'IgG', type: 'Antibody', role: 'distractor', reason: 'IgG is not the primary eosinophil-activating effector in this IL-5/Degranulation circuit.' },
-          // Effector Functions (1 required + 2 distractors)
           { name: 'Degranulation', type: 'Effector Function', role: 'required' },
           { name: 'ROS Production', type: 'Effector Function', role: 'distractor', reason: 'Phagolysosomal ROS Production kills engulfed bacteria rather than large multicellular helminths.' },
           { name: 'Cytotoxic Killing', type: 'Effector Function', role: 'distractor', reason: 'Cytotoxic Killing induces apoptosis in virus-infected host cells via MHC I.' }
@@ -1261,31 +1144,24 @@
         prompt: 'Influenza virus is already present and replicating in the host. Assemble the protective immune response, starting from PRR/PAMP detection through activation of the innate and adaptive immune systems.',
         entities: [
           { name: 'Influenza virus', type: 'Microorganism', role: 'required', preplaced: true },
-          // PRRs (1 required + 2 distractors)
           { name: 'RIG-I', type: 'PRR', role: 'required' },
           { name: 'Dectin-1', type: 'PRR', role: 'distractor', reason: 'Dectin-1 recognizes fungal beta-glucans rather than viral RNA genomes.' },
           { name: 'cGAS', type: 'PRR', role: 'distractor', reason: 'cGAS senses cytosolic double-stranded DNA, whereas Influenza is an RNA virus.' },
-          // Cells (2 required + 3 distractors)
           { name: 'Plasmacytoid Dendritic Cell', type: 'Cell', role: 'required' },
           { name: 'CD8 T Cell', type: 'Cell', role: 'required' },
           { name: 'Mast Cell', type: 'Cell', role: 'distractor', reason: 'Mast cells are granulocytes involved in Type 2/allergic degranulation, not MHC I cytotoxic lysis.' },
           { name: 'Neutrophil', type: 'Cell', role: 'distractor', reason: 'Neutrophils clear extracellular bacteria and fungi rather than lysing virus-infected epithelial cells.' },
           { name: 'Th2', type: 'Cell', role: 'distractor', reason: 'Th2 cells coordinate Type 2 anti-helminth responses rather than antiviral CTL killing.' },
-          // Cytokines (1 required + 2 distractors)
           { name: 'Type I Interferon', type: 'Cytokine', role: 'required' },
           { name: 'IL-17', type: 'Cytokine', role: 'distractor', reason: 'IL-17 recruits neutrophils in Type 3 responses rather than driving CTL-mediated viral lysis.' },
           { name: 'IL-5', type: 'Cytokine', role: 'distractor', reason: 'IL-5 recruits eosinophils in Type 2 responses rather than activating antiviral CD8+ T cells.' },
-          // Transcription Factors (distractors)
           { name: 'GATA3', type: 'Transcription Factor', role: 'distractor', reason: 'GATA3 drives Type 2 (Th2/ILC2) immunity rather than antiviral CTL cytotoxicity.' },
           { name: 'ROR-gamma-t', type: 'Transcription Factor', role: 'distractor', reason: 'ROR-gamma-t governs Type 3 (Th17/ILC3) mucosal immunity.' },
-          // Genes & Proteins (1 required + 2 distractors)
           { name: 'Perforin', type: 'Protein', role: 'required' },
           { name: 'ELANE', type: 'Gene', role: 'distractor', reason: 'ELANE encodes neutrophil elastase for NET release rather than CTL cytolytic granules.' },
           { name: 'CYBB', type: 'Gene', role: 'distractor', reason: 'CYBB encodes phagocyte NADPH oxidase for ROS production rather than CTL pore formation.' },
-          // Antibodies (distractors)
           { name: 'IgE', type: 'Antibody', role: 'distractor', reason: 'IgE triggers mast cell degranulation in anti-helminth and allergic responses.' },
           { name: 'IgA', type: 'Antibody', role: 'distractor', reason: 'While mucosal IgA can neutralize free virions, eliminating already-infected cells requires Perforin-mediated Cytotoxic Killing.' },
-          // Effector Functions (1 required + 2 distractors)
           { name: 'Cytotoxic Killing', type: 'Effector Function', role: 'required' },
           { name: 'NET Release', type: 'Effector Function', role: 'distractor', reason: 'NET Release is an extracellular neutrophil trap mechanism against bacteria and fungi.' },
           { name: 'Degranulation', type: 'Effector Function', role: 'distractor', reason: 'Degranulation of histamine/cationic proteins is a Type 2 mast cell/eosinophil response.' }
@@ -1308,11 +1184,9 @@
         prompt: 'Escherichia coli is already present and replicating in the host. Assemble the protective immune response, starting from PRR/PAMP detection through activation of the innate and adaptive immune systems.',
         entities: [
           { name: 'Escherichia coli', type: 'Microorganism', role: 'required', preplaced: true },
-          // PRRs (1 required + 2 distractors)
           { name: 'TLR4', type: 'PRR', role: 'required' },
           { name: 'RIG-I', type: 'PRR', role: 'distractor', reason: 'RIG-I detects cytosolic viral RNA rather than Gram-negative bacterial LPS.' },
           { name: 'Dectin-1', type: 'PRR', role: 'distractor', reason: 'Dectin-1 recognizes fungal cell-wall beta-glucan rather than E. coli LPS.' },
-          // Cells (5 required + 2 distractors)
           { name: 'Macrophage', type: 'Cell', role: 'required' },
           { name: 'Tfh', type: 'Cell', role: 'required' },
           { name: 'B Cell', type: 'Cell', role: 'required' },
@@ -1320,19 +1194,15 @@
           { name: 'Neutrophil', type: 'Cell', role: 'required' },
           { name: 'Eosinophil', type: 'Cell', role: 'distractor', reason: 'Eosinophils target multicellular helminths rather than opsonized Gram-negative rods.' },
           { name: 'ILC2', type: 'Cell', role: 'distractor', reason: 'ILC2s mediate Type 2 mucosal/helminth responses rather than LPS-driven bacterial clearance.' },
-          // Cytokines (2 required + 2 distractors)
           { name: 'TNF-alpha', type: 'Cytokine', role: 'required' },
           { name: 'IL-21', type: 'Cytokine', role: 'required' },
           { name: 'IL-5', type: 'Cytokine', role: 'distractor', reason: 'IL-5 promotes eosinophil survival in Type 2 responses rather than B cell class switching to IgG.' },
           { name: 'IL-33', type: 'Cytokine', role: 'distractor', reason: 'IL-33 is an epithelial alarmin that launches Type 2 immunity.' },
-          // Transcription Factors (distractors)
           { name: 'GATA3', type: 'Transcription Factor', role: 'distractor', reason: 'GATA3 governs Type 2 (Th2/ILC2) immunity rather than Tfh/IgG antibacterial responses.' },
           { name: 'FOXP3', type: 'Transcription Factor', role: 'distractor', reason: 'FOXP3 specifies immunosuppressive regulatory T cells (Tregs).' },
-          // Antibodies (1 required + 2 distractors)
           { name: 'IgG', type: 'Antibody', role: 'required' },
           { name: 'IgE', type: 'Antibody', role: 'distractor', reason: 'IgE arms mast cells against helminths/allergens rather than opsonizing E. coli for neutrophils.' },
           { name: 'IgA', type: 'Antibody', role: 'distractor', reason: 'Secretory IgA acts primarily at mucosal surfaces, whereas systemic opsonization relies on IgG.' },
-          // Effector Functions (1 required + 2 distractors)
           { name: 'Phagocytosis', type: 'Effector Function', role: 'required' },
           { name: 'Cytotoxic Killing', type: 'Effector Function', role: 'distractor', reason: 'Cytotoxic Killing eliminates virus-infected host cells via perforin rather than engulfing extracellular bacteria.' },
           { name: 'Degranulation', type: 'Effector Function', role: 'distractor', reason: 'Degranulation releases histamine and cationic proteins from mast cells and eosinophils.' }
@@ -1363,26 +1233,21 @@
         prompt: 'Herpes simplex virus is already present and replicating in the host. Assemble the protective immune response, starting from PRR/PAMP detection through activation of the innate and adaptive immune systems.',
         entities: [
           { name: 'Herpes simplex virus', type: 'Microorganism', role: 'required', preplaced: true },
-          // PRRs (1 required + 2 distractors)
           { name: 'cGAS', type: 'PRR', role: 'required' },
           { name: 'TLR4', type: 'PRR', role: 'distractor', reason: 'TLR4 detects Gram-negative bacterial LPS rather than viral double-stranded DNA.' },
           { name: 'Mincle', type: 'PRR', role: 'distractor', reason: 'Mincle detects mycobacterial cord factor rather than herpesvirus DNA.' },
-          // Cells (3 required + 3 distractors)
           { name: 'Plasmacytoid Dendritic Cell', type: 'Cell', role: 'required' },
           { name: 'NK Cell', type: 'Cell', role: 'required' },
           { name: 'CD8 T Cell', type: 'Cell', role: 'required' },
           { name: 'Neutrophil', type: 'Cell', role: 'distractor', reason: 'Neutrophils clear extracellular bacteria and fungi rather than virus-infected cells.' },
           { name: 'Th2', type: 'Cell', role: 'distractor', reason: 'Th2 cells drive anti-helminth Type 2 immunity and antagonize antiviral responses.' },
           { name: 'Mast Cell', type: 'Cell', role: 'distractor', reason: 'Mast cells release histamine granules upon IgE cross-linking rather than killing virus-infected cells.' },
-          // Cytokines (1 required + 2 distractors)
           { name: 'Type I Interferon', type: 'Cytokine', role: 'required' },
           { name: 'IL-4', type: 'Cytokine', role: 'distractor', reason: 'IL-4 drives Type 2 immunity rather than antiviral NK/CTL activation.' },
           { name: 'IL-17', type: 'Cytokine', role: 'distractor', reason: 'IL-17 recruits neutrophils in Type 3 responses rather than activating cytolytic lymphocytes.' },
-          // Genes & Proteins (1 required + 2 distractors)
           { name: 'Perforin', type: 'Protein', role: 'required' },
           { name: 'CYBB', type: 'Gene', role: 'distractor', reason: 'CYBB encodes phagocyte NADPH oxidase for bacterial ROS production.' },
           { name: 'ELANE', type: 'Gene', role: 'distractor', reason: 'ELANE encodes neutrophil elastase required for extracellular NET release.' },
-          // Effector Functions (1 required + 2 distractors)
           { name: 'Cytotoxic Killing', type: 'Effector Function', role: 'required' },
           { name: 'Phagocytosis', type: 'Effector Function', role: 'distractor', reason: 'Phagocytosis engulfs extracellular microbes rather than inducing apoptosis in virally infected cells.' },
           { name: 'NET Release', type: 'Effector Function', role: 'distractor', reason: 'NET Release is a neutrophil extracellular trap mechanism against bacteria and fungi.' }
@@ -1408,31 +1273,25 @@
         prompt: 'Vibrio cholerae is already present and replicating in the host. Assemble the protective immune response, starting from PRR/PAMP detection through activation of the innate and adaptive immune systems.',
         entities: [
           { name: 'Vibrio cholerae', type: 'Microorganism', role: 'required', preplaced: true },
-          // PRRs (1 required + 2 distractors)
           { name: 'TLR4', type: 'PRR', role: 'required' },
           { name: 'TLR3', type: 'PRR', role: 'distractor', reason: 'TLR3 detects viral double-stranded RNA rather than Gram-negative V. cholerae LPS.' },
           { name: 'cGAS', type: 'PRR', role: 'distractor', reason: 'cGAS senses cytosolic dsDNA rather than luminal enteric bacteria.' },
-          // Cells (4 required + 2 distractors)
           { name: 'Dendritic Cell', type: 'Cell', role: 'required' },
           { name: 'Tfh', type: 'Cell', role: 'required' },
           { name: 'B Cell', type: 'Cell', role: 'required' },
           { name: 'Plasma Cell', type: 'Cell', role: 'required' },
           { name: 'CD8 T Cell', type: 'Cell', role: 'distractor', reason: 'CD8+ CTLs kill intracellularly infected host cells rather than neutralizing non-invasive luminal bacteria.' },
           { name: 'Eosinophil', type: 'Cell', role: 'distractor', reason: 'Eosinophils degranulate onto multicellular helminths rather than secreting neutralizing mucosal antibodies.' },
-          // Cytokines (2 required + 2 distractors)
           { name: 'TGF-beta', type: 'Cytokine', role: 'required' },
           { name: 'IL-21', type: 'Cytokine', role: 'required' },
           { name: 'IFN-gamma', type: 'Cytokine', role: 'distractor', reason: 'IFN-gamma drives Type 1 macrophage activation rather than mucosal IgA class switching.' },
           { name: 'IL-5', type: 'Cytokine', role: 'distractor', reason: 'IL-5 recruits eosinophils rather than driving mucosal IgA class-switch recombination.' },
-          // Transcription Factors (1 required + 2 distractors)
           { name: 'BLIMP-1', type: 'Transcription Factor', role: 'required' },
           { name: 'T-bet', type: 'Transcription Factor', role: 'distractor', reason: 'T-bet governs Type 1 immunity rather than terminal plasma cell differentiation.' },
           { name: 'ROR-gamma-t', type: 'Transcription Factor', role: 'distractor', reason: 'ROR-gamma-t drives Th17/ILC3 cells rather than plasma cell differentiation.' },
-          // Antibodies (1 required + 2 distractors)
           { name: 'IgA', type: 'Antibody', role: 'required' },
           { name: 'IgE', type: 'Antibody', role: 'distractor', reason: 'IgE triggers mast cell degranulation rather than non-inflammatory mucosal immune exclusion.' },
           { name: 'IgG', type: 'Antibody', role: 'distractor', reason: 'While IgG is abundant in serum, secretory dimeric IgA is the specialized mucosal lumen antibody.' },
-          // Effector Functions (1 required + 2 distractors)
           { name: 'Mucosal Neutralization', type: 'Effector Function', role: 'required' },
           { name: 'Cytotoxic Killing', type: 'Effector Function', role: 'distractor', reason: 'Cytotoxic Killing lyses virus-infected host cells rather than neutralizing luminal cholera toxin.' },
           { name: 'ROS Production', type: 'Effector Function', role: 'distractor', reason: 'Intracellular phagolysosomal ROS kills engulfed microbes rather than blocking toxin binding in the gut lumen.' }
@@ -1462,33 +1321,27 @@
         prompt: 'Staphylococcus aureus is already present and replicating in the host. Assemble the protective immune response, starting from PRR/PAMP detection through activation of the innate and adaptive immune systems.',
         entities: [
           { name: 'Staphylococcus aureus', type: 'Microorganism', role: 'required', preplaced: true },
-          // PRRs (2 required + 2 distractors)
           { name: 'TLR2', type: 'PRR', role: 'required' },
           { name: 'NOD2', type: 'PRR', role: 'required' },
           { name: 'TLR3', type: 'PRR', role: 'distractor', reason: 'TLR3 detects endosomal viral double-stranded RNA rather than Gram-positive cell walls.' },
           { name: 'cGAS', type: 'PRR', role: 'distractor', reason: 'cGAS senses cytosolic double-stranded DNA rather than extracellular staphylococci.' },
-          // Cells (3 required + 3 distractors)
           { name: 'Macrophage', type: 'Cell', role: 'required' },
           { name: 'Th17', type: 'Cell', role: 'required' },
           { name: 'Neutrophil', type: 'Cell', role: 'required' },
           { name: 'Eosinophil', type: 'Cell', role: 'distractor', reason: 'Eosinophils target multicellular helminths rather than pyogenic Staphylococcus aureus.' },
           { name: 'NK Cell', type: 'Cell', role: 'distractor', reason: 'NK cells lyse virus-infected host cells rather than clearing extracellular staphylococcal abscesses.' },
           { name: 'Th2', type: 'Cell', role: 'distractor', reason: 'Th2 cells orchestrate Type 2 anti-helminth immunity and suppress Th17 neutrophil recruitment.' },
-          // Cytokines (3 required + 2 distractors)
           { name: 'IL-6', type: 'Cytokine', role: 'required' },
           { name: 'IL-23', type: 'Cytokine', role: 'required' },
           { name: 'IL-17', type: 'Cytokine', role: 'required' },
           { name: 'IL-4', type: 'Cytokine', role: 'distractor', reason: 'IL-4 drives Type 2 (GATA3/Th2) immunity rather than Th17 neutrophil recruitment.' },
           { name: 'IL-5', type: 'Cytokine', role: 'distractor', reason: 'IL-5 recruits eosinophils rather than neutrophils.' },
-          // Transcription Factors (1 required + 2 distractors)
           { name: 'ROR-gamma-t', type: 'Transcription Factor', role: 'required' },
           { name: 'GATA3', type: 'Transcription Factor', role: 'distractor', reason: 'GATA3 governs Type 2 immunity; pyogenic S. aureus clearance relies on ROR-gamma-t.' },
           { name: 'T-bet', type: 'Transcription Factor', role: 'distractor', reason: 'T-bet governs Type 1 immunity rather than Th17 abscess defense.' },
-          // Genes & Proteins (1 required + 2 distractors)
           { name: 'CYBB', type: 'Gene', role: 'required' },
           { name: 'Perforin', type: 'Protein', role: 'distractor', reason: 'Perforin mediates cytotoxic lymphocyte lysis of virus-infected cells rather than phagocyte respiratory burst.' },
           { name: 'BCL6', type: 'Transcription Factor', role: 'distractor', reason: 'BCL6 drives Tfh cells rather than Th17 neutrophil recruitment.' },
-          // Effector Functions (1 required + 2 distractors)
           { name: 'ROS Production', type: 'Effector Function', role: 'required' },
           { name: 'Cytotoxic Killing', type: 'Effector Function', role: 'distractor', reason: 'Cytotoxic Killing targets MHC I-presenting infected host cells rather than extracellular S. aureus.' },
           { name: 'Degranulation', type: 'Effector Function', role: 'distractor', reason: 'Degranulation is an anti-helminth/allergic mechanism of mast cells and eosinophils.' }
@@ -1524,32 +1377,26 @@
         prompt: 'Listeria monocytogenes is already present and replicating in the host. Assemble the protective immune response, starting from PRR/PAMP detection through activation of the innate and adaptive immune systems.',
         entities: [
           { name: 'Listeria monocytogenes', type: 'Microorganism', role: 'required', preplaced: true },
-          // PRRs (2 required + 2 distractors)
           { name: 'NOD2', type: 'PRR', role: 'required' },
           { name: 'cGAS', type: 'PRR', role: 'required' },
           { name: 'Dectin-1', type: 'PRR', role: 'distractor', reason: 'Dectin-1 recognizes fungal beta-glucans rather than cytosolic Listeria.' },
           { name: 'TLR4', type: 'PRR', role: 'distractor', reason: 'TLR4 recognizes Gram-negative LPS, whereas L. monocytogenes is a Gram-positive cytosolic bacterium.' },
-          // Cells (3 required + 3 distractors)
           { name: 'Macrophage', type: 'Cell', role: 'required' },
           { name: 'Th1', type: 'Cell', role: 'required' },
           { name: 'CD8 T Cell', type: 'Cell', role: 'required' },
           { name: 'Eosinophil', type: 'Cell', role: 'distractor', reason: 'Eosinophils target extracellular helminths rather than cytosolic intracellular bacteria.' },
           { name: 'Mast Cell', type: 'Cell', role: 'distractor', reason: 'Mast cells degranulate in Type 2/allergic responses rather than clearing intracellular Listeria.' },
           { name: 'Th2', type: 'Cell', role: 'distractor', reason: 'Th2 cells suppress Type 1 cellular immunity required to clear L. monocytogenes.' },
-          // Cytokines (2 required + 2 distractors)
           { name: 'IL-12', type: 'Cytokine', role: 'required' },
           { name: 'IFN-gamma', type: 'Cytokine', role: 'required' },
           { name: 'IL-4', type: 'Cytokine', role: 'distractor', reason: 'IL-4 drives Type 2 immunity and impairs macrophage listericidal activation.' },
           { name: 'IL-5', type: 'Cytokine', role: 'distractor', reason: 'IL-5 recruits eosinophils rather than activating macrophages or CTLs.' },
-          // Transcription Factors (1 required + 2 distractors)
           { name: 'T-bet', type: 'Transcription Factor', role: 'required' },
           { name: 'GATA3', type: 'Transcription Factor', role: 'distractor', reason: 'GATA3 drives Type 2 immunity rather than Type 1 listerial clearance.' },
           { name: 'ROR-gamma-t', type: 'Transcription Factor', role: 'distractor', reason: 'ROR-gamma-t governs Th17 responses rather than Th1/CTL cytosolic immunity.' },
-          // Genes & Proteins (1 required + 2 distractors)
           { name: 'Perforin', type: 'Protein', role: 'required' },
           { name: 'ELANE', type: 'Gene', role: 'distractor', reason: 'ELANE encodes neutrophil elastase for extracellular NET release rather than CTL lysis.' },
           { name: 'IgE', type: 'Antibody', role: 'distractor', reason: 'Extracellular antibodies cannot reach L. monocytogenes once it escapes into the host cytosol.' },
-          // Effector Functions (1 required + 2 distractors)
           { name: 'Cytotoxic Killing', type: 'Effector Function', role: 'required' },
           { name: 'Degranulation', type: 'Effector Function', role: 'distractor', reason: 'Degranulation of histamine/cationic granules targets extracellular parasites.' },
           { name: 'Mucosal Neutralization', type: 'Effector Function', role: 'distractor', reason: 'Luminal neutralization cannot eliminate bacteria replicating inside host cell cytosol.' }
@@ -1581,13 +1428,10 @@
     // APPLICATION STATE
     // =========================================================================
     const state = {
-      difficulty: 'guided', // 'guided' (auto-wire) or 'architect' (manual wire)
       currentCaseIndex: 0,
       solvedCases: new Set(),
       nodes: [], // { id, name, type, x, y }
       edges: [], // { id, sourceId, targetId, relation, status, auto }
-      wiringFromNodeId: null,
-      pendingEdge: null,
       draggingNodeId: null,
       dragOffset: { x: 0, y: 0 },
       drawerTypeFilter: 'ALL',
@@ -1600,8 +1444,6 @@
     // DOM REFERENCES
     // =========================================================================
     const els = {
-      btnDiffGuided: document.getElementById('btn-diff-guided'),
-      btnDiffArchitect: document.getElementById('btn-diff-architect'),
       caseSelect: document.getElementById('case-select'),
       scenarioTabs: document.getElementById('scenario-tabs'),
       casesSolvedBadge: document.getElementById('cases-solved-badge'),
@@ -1618,20 +1460,8 @@
       canvasEmptyState: document.getElementById('canvas-empty-state'),
       edgesSvg: document.getElementById('edges-svg'),
       edgesLayer: document.getElementById('edges-layer'),
-      tempWirePath: document.getElementById('temp-wire-path'),
       nodesLayer: document.getElementById('nodes-layer'),
-      wiringInstruction: document.getElementById('wiring-instruction'),
-      btnCancelWire: document.getElementById('btn-cancel-wire'),
       nodeEdgeCounts: document.getElementById('node-edge-counts'),
-      verbPopover: document.getElementById('verb-popover'),
-      popoverSource: document.getElementById('popover-source'),
-      popoverTarget: document.getElementById('popover-target'),
-      verbOptions: document.getElementById('verb-options'),
-      btnClosePopover: document.getElementById('btn-close-popover'),
-      progressFraction: document.getElementById('progress-fraction'),
-      progressBar: document.getElementById('progress-bar'),
-      liveStatusPills: document.getElementById('live-status-pills'),
-      howToBox: document.getElementById('how-to-box'),
       activeHintBox: document.getElementById('active-hint-box'),
       activeHintContent: document.getElementById('active-hint-content'),
       btnDismissHint: document.getElementById('btn-dismiss-hint'),
@@ -1646,9 +1476,7 @@
     // INITIALIZATION
     // =========================================================================
     function init() {
-      renderVerbOptions();
       bindGlobalEvents();
-      setDifficulty('guided', true);
       loadCase(0);
     }
 
@@ -1682,52 +1510,9 @@
     }
 
     // =========================================================================
-    // DIFFICULTY MODE SWITCHING (GUIDED AUTO-WIRE vs ARCHITECT MANUAL WIRE)
+    // GUIDED AUTO-WIRING ENGINE
     // =========================================================================
-    function setDifficulty(mode, skipRewire = false) {
-      state.difficulty = mode;
-      cancelWiring();
-
-      if (mode === 'guided') {
-        els.btnDiffGuided.className = 'px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer bg-teal-600 text-white shadow-2xs';
-        els.btnDiffArchitect.className = 'px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer text-slate-300 hover:text-white';
-        els.wiringInstruction.innerHTML = '<span class="font-semibold text-teal-700">Level 1 (Guided Auto-Wire):</span> Place entities onto the canvas; valid biological connections appear automatically.';
-        els.howToBox.innerHTML = `
-          <p class="font-bold text-slate-800">Level 1: Guided Discovery (Auto-Wire)</p>
-          <ol class="list-decimal list-inside space-y-1.5 text-[11px] leading-relaxed">
-            <li><strong>Inspect &amp; Select:</strong> Click <strong>&#9432;</strong> on any drawer entity to read its biological role.</li>
-            <li><strong>Place on Canvas:</strong> The pathogen is already in Zone 1. Click <strong>+ Place</strong> or drag entities into Zones 1–3.</li>
-            <li><strong>Observe Auto-Wiring:</strong> Valid connections appear automatically between placed entities. Watch out for distractor nodes!</li>
-          </ol>
-        `;
-      } else {
-        els.btnDiffArchitect.className = 'px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer bg-indigo-600 text-white shadow-2xs';
-        els.btnDiffGuided.className = 'px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer text-slate-300 hover:text-white';
-        els.wiringInstruction.innerHTML = '<span class="font-semibold text-indigo-700">Level 2 (Architect Manual Wire):</span> Click <strong>Wire &rarr;</strong> on a node, then click its target to pick 1 of 4 relation verbs.';
-        els.howToBox.innerHTML = `
-          <p class="font-bold text-slate-800">Level 2: Circuit Architect (Manual Wire)</p>
-          <ol class="list-decimal list-inside space-y-1.5 text-[11px] leading-relaxed">
-            <li><strong>Place Entities:</strong> The pathogen is already in Zone 1. Click <strong>+ Place</strong> or drag nodes onto Zones 1–3.</li>
-            <li><strong>Wire Manually:</strong> Click <strong>Wire &rarr;</strong> on a source node, then click a target node.</li>
-            <li><strong>Choose Relation Verb:</strong> Pick from the <strong>4 distinct functional verbs</strong> to define the biological link.</li>
-          </ol>
-        `;
-      }
-
-      if (!skipRewire) {
-        if (mode === 'guided') {
-          syncGuidedAutoEdges();
-        } else {
-          state.edges.forEach(e => { e.status = 'neutral'; });
-        }
-        renderNodes();
-        renderEdges();
-        updateLiveProgress();
-      }
-    }
-
     function syncGuidedAutoEdges() {
-      if (state.difficulty !== 'guided') return;
       const currentCase = getCurrentCase();
       const allKnownRules = [
         ...currentCase.requiredEdges.map(e => ({ ...e, isRequired: true })),
@@ -1765,8 +1550,6 @@
       state.currentCaseIndex = index;
       state.nodes = [];
       state.edges = [];
-      state.wiringFromNodeId = null;
-      state.pendingEdge = null;
       state.hintStepIndex = 0;
       state.drawerTypeFilter = 'ALL';
 
@@ -1777,10 +1560,8 @@
       els.drawerSearch.value = '';
       els.validationResults.innerHTML = '';
       els.activeHintBox.classList.add('hidden');
-      hidePopover();
-      cancelWiring();
 
-      // Pre-place the scenario's pathogen stimulus in Zone 1
+      // Pre-place the scenario's pathogen stimulus on the left side of the canvas
       const preplacedEntities = currentCase.entities.filter(e => e.preplaced);
       preplacedEntities.forEach((ent, idx) => {
         state.nodes.push({
@@ -1788,7 +1569,7 @@
           name: ent.name,
           type: ent.type,
           x: 24,
-          y: 64 + idx * 96,
+          y: 36 + idx * 96,
           locked: true
         });
       });
@@ -1798,7 +1579,7 @@
       renderDrawer();
       renderNodes();
       renderEdges();
-      updateLiveProgress();
+      updateCanvasCounts();
 
       const firstDrawerEntity = currentCase.entities.find(e => !e.preplaced) || currentCase.entities[0];
       if (firstDrawerEntity) {
@@ -2001,15 +1782,15 @@
       let y = customY;
 
       if (x === null || y === null) {
-        const zoneIdx = style.defaultZone;
-        const zoneWidth = canvasW / 3;
-        const nodesInZone = state.nodes.filter(n => Math.floor((n.x + 80) / zoneWidth) === zoneIdx).length;
-        x = zoneIdx * zoneWidth + 24 + (nodesInZone % 2) * 28;
-        y = 52 + (nodesInZone * 76) % Math.max(canvasH - 140, 220);
+        const colIdx = style.defaultZone;
+        const colWidth = canvasW / 3;
+        const nodesInCol = state.nodes.filter(n => Math.floor((n.x + 80) / colWidth) === colIdx).length;
+        x = colIdx * colWidth + 24 + (nodesInCol % 2) * 28;
+        y = 36 + (nodesInCol * 78) % Math.max(canvasH - 120, 240);
       }
 
       x = Math.max(12, Math.min(canvasW - 188, x));
-      y = Math.max(40, Math.min(canvasH - 86, y));
+      y = Math.max(16, Math.min(canvasH - 80, y));
 
       const node = {
         id: 'node_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
@@ -2020,34 +1801,26 @@
       };
 
       state.nodes.push(node);
-
-      if (state.difficulty === 'guided') {
-        syncGuidedAutoEdges();
-      }
+      syncGuidedAutoEdges();
 
       renderDrawer();
       renderNodes();
       renderEdges();
-      updateLiveProgress();
+      updateCanvasCounts();
     }
 
     function removeNode(nodeId) {
       const targetNode = state.nodes.find(n => n.id === nodeId);
       if (targetNode && targetNode.locked) return;
-      if (state.wiringFromNodeId === nodeId) {
-        cancelWiring();
-      }
       state.nodes = state.nodes.filter(n => n.id !== nodeId);
       state.edges = state.edges.filter(e => e.sourceId !== nodeId && e.targetId !== nodeId);
 
-      if (state.difficulty === 'guided') {
-        syncGuidedAutoEdges();
-      }
+      syncGuidedAutoEdges();
 
       renderDrawer();
       renderNodes();
       renderEdges();
-      updateLiveProgress();
+      updateCanvasCounts();
     }
 
     function renderNodes() {
@@ -2055,20 +1828,14 @@
       els.canvasEmptyState.classList.toggle('hidden', selectableNodesCount > 0);
       els.nodesLayer.innerHTML = '';
 
-      const isManual = state.difficulty === 'architect';
-
       state.nodes.forEach(node => {
         const style = ENTITY_STYLES[node.type] || ENTITY_STYLES['Cell'];
-        const isWireSource = isManual && state.wiringFromNodeId === node.id;
-        const isWireCandidate = isManual && state.wiringFromNodeId && state.wiringFromNodeId !== node.id;
 
         const el = document.createElement('div');
         el.id = node.id;
         el.style.left = `${node.x}px`;
         el.style.top = `${node.y}px`;
-        el.className = `circuit-node pointer-events-auto absolute w-44 rounded-xl bg-white border-2 ${style.border} shadow-sm cursor-grab active:cursor-grabbing ${
-          isWireSource ? 'wire-source' : ''
-        } ${isWireCandidate ? 'wire-candidate' : ''}`;
+        el.className = `circuit-node pointer-events-auto absolute w-44 rounded-xl bg-white border-2 ${style.border} shadow-sm cursor-grab active:cursor-grabbing`;
 
         el.innerHTML = `
           <div class="px-2.5 py-1 rounded-t-[10px] ${style.headerBg} border-b border-slate-100 flex items-center justify-between gap-1">
@@ -2085,15 +1852,6 @@
           </div>
           <div class="px-2.5 py-2 flex items-center justify-between gap-1.5">
             <span class="text-xs font-bold text-slate-900 leading-tight break-words">${node.name}</span>
-            ${isManual ? `
-              <button type="button" class="node-wire-btn shrink-0 px-1.5 py-0.5 rounded-md text-[10px] font-semibold border transition cursor-pointer ${
-                isWireSource
-                  ? 'bg-sky-600 text-white border-sky-700'
-                  : 'bg-slate-100 hover:bg-sky-50 text-slate-700 hover:text-sky-700 border-slate-200 hover:border-sky-300'
-              }" title="Draw directional arrow from ${node.name}">
-                ${isWireSource ? 'Source' : 'Wire &rarr;'}
-              </button>
-            ` : ''}
           </div>
         `;
 
@@ -2110,29 +1868,13 @@
           });
         }
 
-        const wireBtn = el.querySelector('.node-wire-btn');
-        if (wireBtn) {
-          wireBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            if (state.wiringFromNodeId === node.id) {
-              cancelWiring();
-            } else {
-              startWiring(node.id);
-            }
-          });
-        }
-
         el.addEventListener('click', (e) => {
           if (e.target.closest('button')) return;
           inspectEntity(node.name, node.type, false);
-          if (isManual && state.wiringFromNodeId && state.wiringFromNodeId !== node.id) {
-            openVerbPopover(state.wiringFromNodeId, node.id);
-          }
         });
 
         el.addEventListener('pointerdown', (e) => {
           if (e.target.closest('button')) return;
-          if (isManual && state.wiringFromNodeId && state.wiringFromNodeId !== node.id) return;
           state.draggingNodeId = node.id;
           const canvasRect = els.circuitCanvas.getBoundingClientRect();
           state.dragOffset = {
@@ -2146,7 +1888,7 @@
           if (state.draggingNodeId !== node.id) return;
           const canvasRect = els.circuitCanvas.getBoundingClientRect();
           const newX = Math.max(8, Math.min(canvasRect.width - 184, e.clientX - canvasRect.left - state.dragOffset.x));
-          const newY = Math.max(36, Math.min(canvasRect.height - 80, e.clientY - canvasRect.top - state.dragOffset.y));
+          const newY = Math.max(12, Math.min(canvasRect.height - 76, e.clientY - canvasRect.top - state.dragOffset.y));
           node.x = newX;
           node.y = newY;
           el.style.left = `${newX}px`;
@@ -2166,96 +1908,8 @@
     }
 
     // =========================================================================
-    // MANUAL EDGE WIRING (LEVEL 2: ARCHITECT) & SVG RENDERING
+    // SVG EDGE RENDERING
     // =========================================================================
-    function startWiring(sourceNodeId) {
-      if (state.difficulty !== 'architect') return;
-      state.wiringFromNodeId = sourceNodeId;
-      const srcNode = state.nodes.find(n => n.id === sourceNodeId);
-      els.wiringInstruction.innerHTML = `<span class="text-sky-700 font-bold">Wiring from ${srcNode.name}:</span> Click any target node on the canvas to connect.`;
-      els.btnCancelWire.classList.remove('hidden');
-      renderNodes();
-    }
-
-    function cancelWiring() {
-      state.wiringFromNodeId = null;
-      els.tempWirePath.classList.add('hidden');
-      els.btnCancelWire.classList.add('hidden');
-      if (state.difficulty === 'architect') {
-        els.wiringInstruction.innerHTML = '<span class="font-semibold text-indigo-700">Level 2 (Architect Manual Wire):</span> Click <strong>Wire &rarr;</strong> on a node, then click its target to pick 1 of 4 relation verbs.';
-      }
-      renderNodes();
-    }
-
-    function renderVerbOptions() {
-      els.verbOptions.innerHTML = RELATION_VERBS.map(item => `
-        <button type="button" data-verb="${item.verb}" class="verb-choice-btn text-left px-2.5 py-2 rounded-lg text-xs bg-slate-50 hover:bg-teal-600 text-slate-800 hover:text-white border border-slate-200 hover:border-teal-600 transition cursor-pointer group">
-          <div class="font-mono-code font-bold">${item.verb}</div>
-          <div class="text-[10px] text-slate-500 group-hover:text-teal-100 mt-0.5">${item.hint}</div>
-        </button>
-      `).join('');
-
-      document.querySelectorAll('.verb-choice-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          if (!state.pendingEdge) return;
-          createEdge(state.pendingEdge.sourceId, state.pendingEdge.targetId, btn.dataset.verb);
-          hidePopover();
-          cancelWiring();
-        });
-      });
-    }
-
-    function openVerbPopover(sourceId, targetId) {
-      const srcNode = state.nodes.find(n => n.id === sourceId);
-      const tgtNode = state.nodes.find(n => n.id === targetId);
-      if (!srcNode || !tgtNode) return;
-
-      state.pendingEdge = { sourceId, targetId };
-      els.popoverSource.textContent = srcNode.name;
-      els.popoverTarget.textContent = tgtNode.name;
-
-      const canvasRect = els.circuitCanvas.getBoundingClientRect();
-      const midX = (srcNode.x + tgtNode.x) / 2 + 40;
-      const midY = (srcNode.y + tgtNode.y) / 2 + 20;
-
-      const left = Math.max(12, Math.min(canvasRect.width - 300, midX));
-      const top = Math.max(40, Math.min(canvasRect.height - 260, midY));
-
-      els.verbPopover.style.left = `${left}px`;
-      els.verbPopover.style.top = `${top}px`;
-      els.verbPopover.classList.remove('hidden');
-    }
-
-    function hidePopover() {
-      state.pendingEdge = null;
-      els.verbPopover.classList.add('hidden');
-    }
-
-    function createEdge(sourceId, targetId, relation) {
-      const duplicate = state.edges.find(
-        e => e.sourceId === sourceId && e.targetId === targetId && e.relation === relation
-      );
-      if (duplicate) return;
-
-      state.edges.push({
-        id: 'edge_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
-        sourceId,
-        targetId,
-        relation,
-        status: 'neutral',
-        auto: false
-      });
-
-      renderEdges();
-      updateLiveProgress();
-    }
-
-    function removeEdge(edgeId) {
-      state.edges = state.edges.filter(e => e.id !== edgeId);
-      renderEdges();
-      updateLiveProgress();
-    }
-
     function getNodeCenter(node) {
       const el = document.getElementById(node.id);
       const w = el ? el.offsetWidth : 176;
@@ -2343,7 +1997,7 @@
         }
 
         const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-        g.setAttribute('class', 'edge-group cursor-pointer');
+        g.setAttribute('class', 'edge-group');
 
         const hitPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
         const dStr = `M ${startPt.x} ${startPt.y} Q ${ctrlX} ${ctrlY} ${endPt.x} ${endPt.y}`;
@@ -2384,7 +2038,7 @@
         text.setAttribute('font-family', 'JetBrains Mono, monospace');
         text.setAttribute('font-weight', '600');
         text.setAttribute('fill', textFill);
-        text.textContent = state.difficulty === 'architect' ? `${edge.relation} ×` : edge.relation;
+        text.textContent = edge.relation;
 
         badgeG.appendChild(rect);
         badgeG.appendChild(text);
@@ -2393,61 +2047,15 @@
         g.appendChild(path);
         g.appendChild(badgeG);
 
-        if (state.difficulty === 'architect') {
-          g.addEventListener('click', (e) => {
-            e.stopPropagation();
-            removeEdge(edge.id);
-          });
-        }
-
         els.edgesLayer.appendChild(g);
       });
     }
 
     // =========================================================================
-    // LIVE PROGRESS & VALIDATION ENGINE
+    // CANVAS COUNTS, HINTS & VALIDATION ENGINE
     // =========================================================================
-    function updateLiveProgress() {
-      const currentCase = getCurrentCase();
-      const requiredEntities = currentCase.entities.filter(e => e.role === 'required');
-      const placedNames = new Set(state.nodes.map(n => n.name));
-
-      const matchedNodesCount = requiredEntities.filter(e => placedNames.has(e.name)).length;
-      const distractorsPlacedCount = currentCase.entities.filter(
-        e => e.role === 'distractor' && placedNames.has(e.name)
-      ).length;
-
-      let matchedEdgesCount = 0;
-      currentCase.requiredEdges.forEach(req => {
-        const found = state.edges.some(edge => {
-          const s = state.nodes.find(n => n.id === edge.sourceId);
-          const t = state.nodes.find(n => n.id === edge.targetId);
-          return s && t && s.name === req.source && t.name === req.target && edge.relation === req.relation;
-        });
-        if (found) matchedEdgesCount++;
-      });
-
+    function updateCanvasCounts() {
       els.nodeEdgeCounts.textContent = `${state.nodes.length} nodes • ${state.edges.length} edges`;
-      els.progressFraction.textContent = `${matchedNodesCount} / ${requiredEntities.length} nodes`;
-
-      const totalSteps = requiredEntities.length + currentCase.requiredEdges.length;
-      const completedSteps = matchedNodesCount + matchedEdgesCount;
-      const pct = totalSteps > 0 ? Math.round((completedSteps / totalSteps) * 100) : 0;
-      els.progressBar.style.width = `${pct}%`;
-
-      els.liveStatusPills.innerHTML = `
-        <span class="text-[10px] font-mono-code px-2 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-200">
-          Core Nodes: ${matchedNodesCount}/${requiredEntities.length}
-        </span>
-        <span class="text-[10px] font-mono-code px-2 py-0.5 rounded bg-sky-50 text-sky-800 border border-sky-200">
-          Core Links: ${matchedEdgesCount}/${currentCase.requiredEdges.length}
-        </span>
-        ${distractorsPlacedCount > 0 ? `
-          <span class="text-[10px] font-mono-code px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">
-            Off-Pathway: ${distractorsPlacedCount}
-          </span>
-        ` : ''}
-      `;
     }
 
     function showSocraticHint() {
@@ -2566,6 +2174,17 @@
 
       renderEdges();
 
+      const matchedNodesCount = requiredEntities.filter(e => placedNames.has(e.name)).length;
+      let matchedEdgesCount = 0;
+      currentCase.requiredEdges.forEach(req => {
+        const found = state.edges.some(edge => {
+          const s = state.nodes.find(n => n.id === edge.sourceId);
+          const t = state.nodes.find(n => n.id === edge.targetId);
+          return s && t && s.name === req.source && t.name === req.target && edge.relation === req.relation;
+        });
+        if (found) matchedEdgesCount++;
+      });
+
       const missingNodes = requiredEntities.filter(e => !placedNames.has(e.name));
       const placedDistractors = currentCase.entities.filter(
         e => e.role === 'distractor' && placedNames.has(e.name)
@@ -2585,18 +2204,26 @@
         missingEdges.length === 0 &&
         invalidEdges.length === 0;
 
+      const summaryPillsHtml = `
+        <div class="flex flex-wrap gap-1.5 pt-1">
+          <span class="text-[10px] font-mono-code px-2 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-200">
+            Core Nodes: ${matchedNodesCount}/${requiredEntities.length}
+          </span>
+          <span class="text-[10px] font-mono-code px-2 py-0.5 rounded bg-sky-50 text-sky-800 border border-sky-200">
+            Core Links: ${matchedEdgesCount}/${currentCase.requiredEdges.length}
+          </span>
+          <span class="text-[10px] font-mono-code px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">
+            Off-Pathway: ${placedDistractors.length}
+          </span>
+        </div>
+      `;
+
       let html = '';
 
       if (isComplete) {
         state.solvedCases.add(currentCase.id);
         els.casesSolvedBadge.textContent = `${state.solvedCases.size} / ${CASES.length}`;
         renderScenarioTabs();
-
-        const nextActionHtml = state.difficulty === 'guided'
-          ? `<button type="button" id="btn-upgrade-architect" class="mt-2 w-full py-1.5 px-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-[11px] transition cursor-pointer">
-               Challenge Yourself: Switch to Level 2 (Manual Wire) &rarr;
-             </button>`
-          : '';
 
         html += `
           <div class="bg-emerald-50 border border-emerald-300 rounded-xl p-3 text-emerald-950 space-y-1.5 shadow-2xs">
@@ -2607,16 +2234,17 @@
             <p class="text-[11px] leading-relaxed">
               Every sensor, cytokine, transcription factor, gene, and effector mechanism for <strong>${currentCase.title}</strong> is accurately wired.
             </p>
-            ${nextActionHtml}
+            ${summaryPillsHtml}
           </div>
         `;
       } else {
         html += `
-          <div class="bg-slate-800 text-white rounded-xl p-3 space-y-1">
+          <div class="bg-slate-800 text-white rounded-xl p-3 space-y-1.5">
             <div class="font-bold text-xs text-amber-300">Diagnostic Review</div>
             <p class="text-[11px] text-slate-300 leading-relaxed">
               Review the pathway gaps below. You can also consult the <a href="https://immunologymap.github.io/" target="_blank" rel="noopener noreferrer" class="underline text-cyan-300">Immunology Map &#8599;</a>.
             </p>
+            ${summaryPillsHtml}
           </div>
         `;
       }
@@ -2675,14 +2303,6 @@
       }
 
       els.validationResults.innerHTML = html;
-
-      const upgradeBtn = document.getElementById('btn-upgrade-architect');
-      if (upgradeBtn) {
-        upgradeBtn.addEventListener('click', () => {
-          setDifficulty('architect');
-          loadCase(state.currentCaseIndex);
-        });
-      }
     }
 
     // =========================================================================
@@ -2725,9 +2345,6 @@
         );
       });
 
-      els.btnDiffGuided.addEventListener('click', () => setDifficulty('guided'));
-      els.btnDiffArchitect.addEventListener('click', () => setDifficulty('architect'));
-
       els.caseSelect.addEventListener('change', (e) => {
         loadCase(parseInt(e.target.value, 10));
       });
@@ -2754,12 +2371,6 @@
         els.activeHintBox.classList.add('hidden');
       });
 
-      els.btnCancelWire.addEventListener('click', cancelWiring);
-      els.btnClosePopover.addEventListener('click', () => {
-        hidePopover();
-        cancelWiring();
-      });
-
       // Drag-and-drop onto canvas
       els.circuitCanvas.addEventListener('dragover', (e) => {
         e.preventDefault();
@@ -2778,27 +2389,6 @@
           addNodeToCanvas(data.name, data.type, dropX, dropY);
         } catch (err) {
           // Ignore malformed drop payloads
-        }
-      });
-
-      // Live preview wire when wiring manually in Level 2
-      els.circuitCanvas.addEventListener('pointermove', (e) => {
-        if (state.difficulty !== 'architect' || !state.wiringFromNodeId) return;
-        const srcNode = state.nodes.find(n => n.id === state.wiringFromNodeId);
-        if (!srcNode) return;
-        const srcC = getNodeCenter(srcNode);
-        const rect = els.circuitCanvas.getBoundingClientRect();
-        const mx = e.clientX - rect.left;
-        const my = e.clientY - rect.top;
-        els.tempWirePath.setAttribute('d', `M ${srcC.x} ${srcC.y} L ${mx} ${my}`);
-        els.tempWirePath.classList.remove('hidden');
-      });
-
-      // Escape key cancels active manual wiring or popover
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          hidePopover();
-          cancelWiring();
         }
       });
 

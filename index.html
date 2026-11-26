@@ -112,15 +112,15 @@
         <div class="flex items-center gap-2 bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-700">
           <label for="case-select" class="text-xs font-medium text-slate-400">Scenario:</label>
           <select id="case-select" class="bg-slate-900 text-white text-xs font-semibold rounded-md px-2.5 py-1 border border-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer">
-            <option value="0">Case 1: M. tuberculosis (Type 1)</option>
-            <option value="1">Case 2: C. albicans (Type 3)</option>
-            <option value="2">Case 3: Schistosoma (Type 2)</option>
-            <option value="3">Case 4: Influenza virus (Antiviral)</option>
-            <option value="4">Case 5: E. coli (Gram-Negative)</option>
-            <option value="5">Case 6: Herpes simplex virus (DNA Virus)</option>
-            <option value="6">Case 7: Vibrio cholerae (Mucosal IgA)</option>
-            <option value="7">Case 8: S. aureus (Pyogenic Abscess)</option>
-            <option value="8">Case 9: L. monocytogenes (Cytosolic Escape)</option>
+            <option value="0">Case 1: M. tuberculosis</option>
+            <option value="1">Case 2: C. albicans</option>
+            <option value="2">Case 3: Schistosoma</option>
+            <option value="3">Case 4: Influenza virus</option>
+            <option value="4">Case 5: E. coli</option>
+            <option value="5">Case 6: Herpes simplex virus</option>
+            <option value="6">Case 7: Vibrio cholerae</option>
+            <option value="7">Case 8: S. aureus</option>
+            <option value="8">Case 9: L. monocytogenes</option>
           </select>
         </div>
 
@@ -152,9 +152,9 @@
         <div class="flex-1">
           <div class="flex flex-wrap items-center gap-2 mb-1">
             <span id="case-response-badge" class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200">
-              Type 1 Response
+              Pathogen Challenge 1
             </span>
-            <h2 id="case-title" class="text-sm sm:text-base font-bold text-slate-900">Intracellular Bacteria (Mycobacterium tuberculosis)</h2>
+            <h2 id="case-title" class="text-sm sm:text-base font-bold text-slate-900">Mycobacterium tuberculosis</h2>
             <a href="https://immunologymap.github.io/" target="_blank" rel="noopener noreferrer" class="text-[11px] font-medium text-cyan-700 hover:text-cyan-900 bg-cyan-50 hover:bg-cyan-100 border border-cyan-200 px-2 py-0.5 rounded-md transition">
               Need a hint? Check the Immunology Map &#8599;
             </a>
@@ -287,7 +287,7 @@
             </div>
             <h4 class="text-sm font-bold text-slate-800 mb-1">Assemble the Immune Circuit</h4>
             <p class="text-xs text-slate-500 leading-relaxed">
-              The pathogen stimulus is placed in Zone 1. Click <strong>+ Place</strong> or drag entities from the Component Drawer onto Zones 1–3, then verify your pathway using the <span class="font-semibold text-slate-700">Immunology Map</span>.
+              The pathogen is already placed in Zone 1. Click <strong>+ Place</strong> or drag entities from the Component Drawer onto Zones 1–3, then verify your pathway using the <span class="font-semibold text-slate-700">Immunology Map</span>.
             </p>
           </div>
         </div>
@@ -689,6 +689,24 @@
           { label: 'Master TF', value: 'GATA3' }
         ]
       },
+      'Th17': {
+        subtitle: 'Lymphoid • Type 3 helper T cell (IL-17)',
+        description: 'Effector CD4+ T helper subset driven by ROR-gamma-t, IL-6, TGF-beta, and IL-23; secretes IL-17 to recruit neutrophils against mucosal fungi and extracellular bacteria.',
+        meta: [
+          { label: 'Lineage / Class', value: 'Lymphoid • Adaptive' },
+          { label: 'Produces', value: 'IL-17, IL-22' },
+          { label: 'Master TF', value: 'ROR-gamma-t (RORC)' }
+        ]
+      },
+      'CD8 T Cell': {
+        subtitle: 'Lymphoid • Cytotoxic T lymphocyte (MHC I)',
+        description: 'Adaptive cytotoxic T lymphocyte that recognizes intracellular peptides on MHC I and kills infected host cells via perforin and granzymes.',
+        meta: [
+          { label: 'Lineage / Class', value: 'Lymphoid • Adaptive' },
+          { label: 'Produces', value: 'Perforin, Granzyme, IFN-gamma' },
+          { label: 'Performs', value: 'Cytotoxic Killing' }
+        ]
+      },
       'B Cell': {
         subtitle: 'Lymphoid • Antigen-specific humoral precursor',
         description: 'Adaptive lymphocyte expressing membrane immunoglobulin (BCR); receives Tfh cytokine signals to undergo class-switch recombination and differentiate into plasma cells.',
@@ -759,6 +777,42 @@
           { label: 'Gene', value: 'IL6' },
           { label: 'Produced by', value: 'Macrophage, Dendritic Cell, Epithelial Cell' },
           { label: 'Effect', value: 'With TGF-beta drives Th17' }
+        ]
+      },
+      'TGF-beta': {
+        subtitle: 'Cytokine • Th17 co-polarizer & IgA switch factor',
+        description: 'Immunoregulatory cytokine (TGFB1) that synergizes with IL-6 to induce ROR-gamma-t/Th17 differentiation and instructs B cells to class-switch to mucosal IgA.',
+        meta: [
+          { label: 'Gene', value: 'TGFB1' },
+          { label: 'Produced by', value: 'Dendritic Cell, Macrophage, Treg' },
+          { label: 'Effect', value: 'Drives ROR-gamma-t (with IL-6) & IgA switching' }
+        ]
+      },
+      'IL-17': {
+        subtitle: 'Cytokine • Mucosal neutrophil recruiter',
+        description: 'Defining Type 3 cytokine (IL17A) produced by Th17 and ILC3 cells; induces epithelial chemokines and G-CSF to recruit neutrophils.',
+        meta: [
+          { label: 'Gene', value: 'IL17A' },
+          { label: 'Produced by', value: 'Th17, ILC3' },
+          { label: 'Target', value: 'Neutrophil & Mucosal Epithelium' }
+        ]
+      },
+      'IL-33': {
+        subtitle: 'Cytokine • Epithelial tissue alarmin',
+        description: 'Nuclear alarmin cytokine (IL33) released upon epithelial damage from helminths; binds ST2 on ILC2s and Th2 cells to launch Type 2 immunity.',
+        meta: [
+          { label: 'Gene', value: 'IL33' },
+          { label: 'Released by', value: 'Damaged Epithelial & Endothelial Cells' },
+          { label: 'Target', value: 'ILC2, Th2, Mast Cell (ST2)' }
+        ]
+      },
+      'Type I Interferon': {
+        subtitle: 'Cytokine • Antiviral state & CTL/NK activator',
+        description: 'Family of antiviral cytokines (IFN-alpha/beta) induced by RIG-I, cGAS, and TLR7/9; induces interferon-stimulated genes and activates NK cells and CD8+ CTLs.',
+        meta: [
+          { label: 'Genes', value: 'IFNA1, IFNB1' },
+          { label: 'Produced by', value: 'Plasmacytoid Dendritic Cell, Infected Cells' },
+          { label: 'Effect', value: 'Activates NK Cell & CD8 T Cell' }
         ]
       },
       'IL-23': {
@@ -867,6 +921,15 @@
           { label: 'Gene', value: 'PRF1' },
           { label: 'Produced by', value: 'CD8 T Cell, NK Cell' },
           { label: 'Required for', value: 'Cytotoxic Killing' }
+        ]
+      },
+      'IgG': {
+        subtitle: 'Antibody • Systemic opsonin & complement activator',
+        description: 'Most abundant serum immunoglobulin isotype; coats extracellular bacteria to promote Fc-receptor phagocytosis by neutrophils and macrophages.',
+        meta: [
+          { label: 'Produced by', value: 'Plasma Cell, Memory B Cell' },
+          { label: 'Switch driven by', value: 'IL-21, IFN-gamma' },
+          { label: 'Function', value: 'Opsonization & Phagocytosis' }
         ]
       },
       'IgE': {
@@ -1004,21 +1067,21 @@
       }
     };
 
-    // 4. CURRICULUM CASES (9 Complete Immunology Scenarios)
+    // 4. CURRICULUM CASES (9 Complete Immunology Scenarios — Neutral Prompts)
     const CASES = [
       {
         id: 'case-1-mtb',
-        shortName: 'Case 1: M. tuberculosis (Type 1)',
-        responseType: 'Type 1 Intracellular Immunity',
-        title: 'Intracellular Bacteria (Mycobacterium tuberculosis)',
-        prompt: 'Mycobacterium tuberculosis is already present on the canvas inside alveolar macrophage phagosomes. Assemble the Type 1 immune circuit—from mycobacterial sensing (Mincle, Macrophage) through IL-12/T-bet-driven Th1 polarization (IL-12, Naïve CD4 T Cell, T-bet, Th1) to IFN-gamma-mediated macrophage super-activation and oxidative killing (IFN-gamma, CYBB, ROS Production).',
+        shortName: 'Case 1: M. tuberculosis',
+        responseType: 'Pathogen Challenge 1',
+        title: 'Mycobacterium tuberculosis',
+        prompt: 'Mycobacterium tuberculosis is already present and replicating in the host. Assemble the protective immune response, starting from PRR/PAMP detection through activation of the innate and adaptive immune systems.',
         entities: [
           { name: 'Mycobacterium tuberculosis', type: 'Microorganism', role: 'required', preplaced: true },
           // PRRs (1 required + 2 distractors)
           { name: 'Mincle', type: 'PRR', role: 'required' },
           { name: 'Dectin-1', type: 'PRR', role: 'distractor', reason: 'Dectin-1 senses fungal beta-glucans rather than mycobacterial cord factor.' },
           { name: 'RIG-I', type: 'PRR', role: 'distractor', reason: 'RIG-I detects cytosolic 5\'-triphosphate viral RNA rather than intracellular mycobacteria.' },
-          // Cells (4 required + 3 distractors)
+          // Cells (3 required + 3 distractors)
           { name: 'Macrophage', type: 'Cell', role: 'required' },
           { name: 'Naïve CD4 T Cell', type: 'Cell', role: 'required' },
           { name: 'Th1', type: 'Cell', role: 'required' },
@@ -1073,10 +1136,10 @@
       },
       {
         id: 'case-2-candida',
-        shortName: 'Case 2: C. albicans (Type 3)',
-        responseType: 'Type 3 Antifungal & Mucosal Immunity',
-        title: 'Mucosal Fungi (Candida albicans)',
-        prompt: 'Candida albicans is already present on the canvas breaching the mucosal epithelium. Assemble the Type 3 antifungal circuit—from fungal sensing (Dectin-1, Dendritic Cell) through Th17 polarization (IL-6, TGF-beta, ROR-gamma-t, Th17) to neutrophil recruitment and extracellular trapping (IL-17, Neutrophil, ELANE, NET Release).',
+        shortName: 'Case 2: C. albicans',
+        responseType: 'Pathogen Challenge 2',
+        title: 'Candida albicans',
+        prompt: 'Candida albicans is already present and replicating in the host. Assemble the protective immune response, starting from PRR/PAMP detection through activation of the innate and adaptive immune systems.',
         entities: [
           { name: 'Candida albicans', type: 'Microorganism', role: 'required', preplaced: true },
           // PRRs (1 required + 2 distractors)
@@ -1137,10 +1200,10 @@
       },
       {
         id: 'case-3-schistosoma',
-        shortName: 'Case 3: Schistosoma (Type 2)',
-        responseType: 'Type 2 Anti-Helminth Immunity',
-        title: 'Helminth Parasite (Schistosoma)',
-        prompt: 'Multicellular Schistosoma larvae are already present on the canvas invading host tissue and triggering epithelial alarmin release. Assemble the Type 2 anti-helminth circuit—from tissue alarm sensing (IL-33, ILC2) through GATA3-driven Th2 polarization (GATA3, Th2) to IL-5-mediated eosinophil activation and degranulation (IL-5, Eosinophil, Degranulation).',
+        shortName: 'Case 3: Schistosoma',
+        responseType: 'Pathogen Challenge 3',
+        title: 'Schistosoma',
+        prompt: 'Schistosoma is already present and replicating in the host. Assemble the protective immune response, starting from PRR/PAMP or alarmin detection through activation of the innate and adaptive immune systems.',
         entities: [
           { name: 'Schistosoma', type: 'Microorganism', role: 'required', preplaced: true },
           // PRRs (distractors showing helminths are sensed via tissue alarmins rather than classic microbial PRRs)
@@ -1192,10 +1255,10 @@
       },
       {
         id: 'case-4-influenza',
-        shortName: 'Case 4: Influenza virus (Antiviral)',
-        responseType: 'Antiviral Type I IFN & Cytotoxic Immunity',
-        title: 'Respiratory RNA Virus (Influenza virus)',
-        prompt: 'Influenza virus is already present on the canvas infecting respiratory epithelial cells and replicating its RNA genome. Assemble the antiviral circuit—from viral RNA recognition (RIG-I) and innate interferon alarm (Plasmacytoid Dendritic Cell, Type I Interferon) to cytotoxic T lymphocyte activation and pore-forming lysis (CD8 T Cell, Perforin, Cytotoxic Killing).',
+        shortName: 'Case 4: Influenza virus',
+        responseType: 'Pathogen Challenge 4',
+        title: 'Influenza virus',
+        prompt: 'Influenza virus is already present and replicating in the host. Assemble the protective immune response, starting from PRR/PAMP detection through activation of the innate and adaptive immune systems.',
         entities: [
           { name: 'Influenza virus', type: 'Microorganism', role: 'required', preplaced: true },
           // PRRs (1 required + 2 distractors)
@@ -1239,10 +1302,10 @@
       },
       {
         id: 'case-5-ecoli',
-        shortName: 'Case 5: E. coli (Gram-Negative)',
-        responseType: 'Extracellular Gram-Negative & Humoral Opsonization',
-        title: 'Gram-Negative Bacteria (Escherichia coli)',
-        prompt: 'Escherichia coli is already present on the canvas invading the bloodstream with its lipopolysaccharide (LPS) outer membrane. Assemble the antibacterial circuit—from LPS sensing (TLR4, Macrophage, TNF-alpha) through germinal center B cell help (Tfh, IL-21, B Cell, Plasma Cell) to opsonizing antibody production and bacterial engulfment (IgG, Neutrophil, Phagocytosis).',
+        shortName: 'Case 5: E. coli',
+        responseType: 'Pathogen Challenge 5',
+        title: 'Escherichia coli',
+        prompt: 'Escherichia coli is already present and replicating in the host. Assemble the protective immune response, starting from PRR/PAMP detection through activation of the innate and adaptive immune systems.',
         entities: [
           { name: 'Escherichia coli', type: 'Microorganism', role: 'required', preplaced: true },
           // PRRs (1 required + 2 distractors)
@@ -1294,10 +1357,10 @@
       },
       {
         id: 'case-6-hsv',
-        shortName: 'Case 6: Herpes simplex virus (DNA Virus)',
-        responseType: 'Cytosolic DNA Sensing & Dual NK/CTL Antiviral Immunity',
-        title: 'Double-Stranded DNA Virus (Herpes simplex virus)',
-        prompt: 'Herpes simplex virus is already present on the canvas introducing viral double-stranded DNA into the host cytosol and downregulating MHC I to evade T cells. Assemble the antiviral circuit—from cytosolic DNA sensing (cGAS) and innate interferon production (Plasmacytoid Dendritic Cell, Type I Interferon) to dual innate/adaptive cytotoxicity (NK Cell, CD8 T Cell, Perforin, Cytotoxic Killing).',
+        shortName: 'Case 6: Herpes simplex virus',
+        responseType: 'Pathogen Challenge 6',
+        title: 'Herpes simplex virus',
+        prompt: 'Herpes simplex virus is already present and replicating in the host. Assemble the protective immune response, starting from PRR/PAMP detection through activation of the innate and adaptive immune systems.',
         entities: [
           { name: 'Herpes simplex virus', type: 'Microorganism', role: 'required', preplaced: true },
           // PRRs (1 required + 2 distractors)
@@ -1339,10 +1402,10 @@
       },
       {
         id: 'case-7-cholera',
-        shortName: 'Case 7: Vibrio cholerae (Mucosal IgA)',
-        responseType: 'Mucosal Humoral Immunity & Secretory IgA Neutralization',
-        title: 'Non-Invasive Enteric Bacteria (Vibrio cholerae)',
-        prompt: 'Vibrio cholerae is already present on the canvas colonizing the intestinal lumen and secreting cholera toxin without invading deep tissue. Assemble the mucosal humoral circuit—from innate sensing (TLR4, Dendritic Cell) and TGF-beta/IL-21-guided B cell class switching (TGF-beta, Tfh, IL-21, B Cell, BLIMP-1, Plasma Cell) to secretory antibody neutralization at the mucosal barrier (IgA, Mucosal Neutralization).',
+        shortName: 'Case 7: Vibrio cholerae',
+        responseType: 'Pathogen Challenge 7',
+        title: 'Vibrio cholerae',
+        prompt: 'Vibrio cholerae is already present and replicating in the host. Assemble the protective immune response, starting from PRR/PAMP detection through activation of the innate and adaptive immune systems.',
         entities: [
           { name: 'Vibrio cholerae', type: 'Microorganism', role: 'required', preplaced: true },
           // PRRs (1 required + 2 distractors)
@@ -1393,10 +1456,10 @@
       },
       {
         id: 'case-8-staph',
-        shortName: 'Case 8: S. aureus (Pyogenic Abscess)',
-        responseType: 'Type 3 Pyogenic & Neutrophil Abscess Immunity',
-        title: 'Gram-Positive Cocci (Staphylococcus aureus)',
-        prompt: 'Staphylococcus aureus is already present on the canvas invading skin/soft tissue with its thick lipoteichoic acid and peptidoglycan cell wall. Assemble the pyogenic antibacterial circuit—from Gram-positive sensing (TLR2, NOD2, Macrophage) through Th17 polarization and stabilization (IL-6, IL-23, ROR-gamma-t, Th17) to neutrophil recruitment and oxidative killing (IL-17, Neutrophil, CYBB, ROS Production).',
+        shortName: 'Case 8: S. aureus',
+        responseType: 'Pathogen Challenge 8',
+        title: 'Staphylococcus aureus',
+        prompt: 'Staphylococcus aureus is already present and replicating in the host. Assemble the protective immune response, starting from PRR/PAMP detection through activation of the innate and adaptive immune systems.',
         entities: [
           { name: 'Staphylococcus aureus', type: 'Microorganism', role: 'required', preplaced: true },
           // PRRs (2 required + 2 distractors)
@@ -1455,10 +1518,10 @@
       },
       {
         id: 'case-9-listeria',
-        shortName: 'Case 9: L. monocytogenes (Cytosolic Escape)',
-        responseType: 'Dual Type 1 Macrophage & Cytosolic CD8+ CTL Immunity',
-        title: 'Cytosolic Intracellular Bacteria (Listeria monocytogenes)',
-        prompt: 'Listeria monocytogenes is already present on the canvas escaping from the macrophage phagosome into the host cell cytosol. Assemble the dual cellular immune circuit—combining innate sensing (NOD2, cGAS, Macrophage), IL-12/T-bet-driven Th1 macrophage activation (IL-12, T-bet, Th1, IFN-gamma), and MHC I cytotoxic clearance of infected cells (CD8 T Cell, Perforin, Cytotoxic Killing).',
+        shortName: 'Case 9: L. monocytogenes',
+        responseType: 'Pathogen Challenge 9',
+        title: 'Listeria monocytogenes',
+        prompt: 'Listeria monocytogenes is already present and replicating in the host. Assemble the protective immune response, starting from PRR/PAMP detection through activation of the innate and adaptive immune systems.',
         entities: [
           { name: 'Listeria monocytogenes', type: 'Microorganism', role: 'required', preplaced: true },
           // PRRs (2 required + 2 distractors)
@@ -1466,7 +1529,7 @@
           { name: 'cGAS', type: 'PRR', role: 'required' },
           { name: 'Dectin-1', type: 'PRR', role: 'distractor', reason: 'Dectin-1 recognizes fungal beta-glucans rather than cytosolic Listeria.' },
           { name: 'TLR4', type: 'PRR', role: 'distractor', reason: 'TLR4 recognizes Gram-negative LPS, whereas L. monocytogenes is a Gram-positive cytosolic bacterium.' },
-          // Cells (4 required + 3 distractors)
+          // Cells (3 required + 3 distractors)
           { name: 'Macrophage', type: 'Cell', role: 'required' },
           { name: 'Th1', type: 'Cell', role: 'required' },
           { name: 'CD8 T Cell', type: 'Cell', role: 'required' },
